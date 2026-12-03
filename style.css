@@ -1,0 +1,518 @@
+/* ==============================
+   VARIÁVEIS GLOBAIS
+============================== */
+
+:root {
+  --ink: #0f3d40;
+  --mut: #3f6b6e;
+  --bg: #f4fbfa;
+  --sf: #ffffff;
+  --ac: #17a3a0;
+  --ac2: #0d7f7d;
+  --ln: #cfe8e6;
+  --blend: multiply;
+
+  --font: "Roboto";
+  --fonte-redonda: "Quicksand", sans-serif;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+============================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #0f3d40;
+    --mut: #3f6b6e;
+    --bg: #f4fbfa;
+    --sf: #fff;
+    --ln: #cfe8e6;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ink: #0f3d40;
+  --mut: #3f6b6e;
+  --bg: #f4fbfa;
+  --sf: #fff;
+  --ln: #cfe8e6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 17px/1.6 Jost,
+    system-ui,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+.titulo-especial {
+  font-family: "Quicksand", sans-serif;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ==============================
+   BARRA SUPERIOR
+============================== */
+
+.bar {
+  background: var(--ink);
+  color: #e6fbfa;
+  text-align: center;
+  font-size: 1rem;
+  font-family: var(--fonte-redonda);
+  padding: 9px 12px;
+}
+
+/* ==============================
+   HERO / CABEÇALHO
+============================== */
+#logo {
+  display: flex;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10rem;
+  height: 10rem;
+}
+
+#complar {
+  font-size: 1rem;
+  font-family: var(--font);
+  font-weight: bolder;
+  position: fixed;
+  right: 10px;
+  width: 140px;
+}
+
+/* Animaçoes */
+#complar img {
+  transition: transform 0.3s ease;
+}
+
+/* Computador */
+#complar:hover img {
+  transform: scale(1.3);
+}
+
+/* Celular */
+#complar:active img {
+  transform: scale(1.3);
+}
+
+.hero {
+  background: #bfe7e3 url(img/fundo-turquesa.jpeg) center/cover;
+  position: relative;
+  overflow: visible;
+}
+
+/* Navegação */
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.nav img {
+  height: 54px;
+  mix-blend-mode: multiply;
+}
+
+.nav a.t {
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+}
+
+/* Conteúdo principal */
+
+.hgrid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 30px 0 70px;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 7vw, 86px);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--ac2);
+}
+
+.hero p.l {
+  font-size: 19px;
+  max-width: 30em;
+  margin: 20px 0 26px;
+  color: var(--mut);
+}
+
+/* Botões */
+
+.btn {
+  display: inline-block;
+  background: var(--ac2);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 16px 30px;
+  border-radius: 999px;
+  font-size: 17px;
+  box-shadow: 0 10px 24px -10px #0d7f7d;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+
+.btn:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+  transform: scale(1.1);
+}
+
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Informações de confiança */
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 22px;
+  font-size: 15px;
+  color: var(--mut);
+}
+
+/* Imagem do perfume */
+
+.bottle {
+  mix-blend-mode: var(--blend);
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent);
+
+  animation: fl 1.1s ease-out both;
+}
+
+/* Animação */
+
+@keyframes fl {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
+
+/* ==============================
+   SEÇÕES GERAIS
+============================== */
+
+section {
+  padding: 76px 0;
+  background: var(--ln);
+}
+
+h2 {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 14px;
+}
+
+.sub {
+  color: var(--mut);
+  max-width: 34em;
+}
+
+/* ==============================
+   BENEFÍCIOS
+============================== */
+
+.ben {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 40px;
+  border-top: 1px solid var(--ln);
+}
+
+.ben div {
+  padding: 26px 26px 0 0;
+}
+
+.ben h3 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.ben p {
+  color: var(--mut);
+  font-size: 16px;
+}
+
+/* ==============================
+   PIRÂMIDE OLFATIVA
+============================== */
+
+.pyr {
+  background: var(--sf);
+  border-block: 1px solid var(--ln);
+}
+
+.pg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.pg img {
+  mix-blend-mode: multiply;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+
+  -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent);
+  mask-image: radial-gradient(closest-side, #000 80%, transparent);
+}
+
+/* Notas do perfume */
+
+dl {
+  margin-top: 24px;
+}
+
+dt {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ac2);
+}
+
+dd {
+  margin: 0 0 16px;
+  color: var(--mut);
+}
+
+/* ==============================
+   OFERTA / COMPRA
+============================== */
+
+.offer {
+  text-align: center;
+}
+
+.card {
+  max-width: 560px;
+  margin: 34px auto 0;
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 28px;
+  padding: 38px 28px;
+  box-shadow: 0 30px 60px -35px #0d7f7d;
+}
+
+.old {
+  color: var(--mut);
+  text-decoration: line-through;
+}
+
+.price {
+  font:
+    600 64px/1 "Cormorant Garamond",
+    serif;
+  color: var(--ink);
+  margin: 6px 0;
+}
+
+.price small {
+  font:
+    400 16px Jost,
+    sans-serif;
+  color: var(--mut);
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 26px;
+  color: var(--mut);
+}
+
+.card li {
+  padding: 7px 0;
+  border-top: 1px solid var(--ln);
+}
+
+.card .btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* ==============================
+   PERGUNTAS FREQUENTES
+============================== */
+
+.fq details {
+  border-top: 1px solid var(--ln);
+  padding: 18px 0;
+}
+
+.fq summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.fq p {
+  color: var(--mut);
+  margin-top: 8px;
+}
+
+.fq {
+  max-width: 720px;
+}
+
+/* ==============================
+   RODAPÉ
+============================== */
+
+footer {
+  background: var(--ink);
+  color: #cfeceb;
+  text-align: center;
+  padding: 40px 22px;
+  font-size: 14px;
+}
+
+footer img {
+  height: 56px;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+}
+
+/* ==============================
+   BOTÃO FIXO
+   (Aparece apenas no celular)
+============================== */
+
+.sticky {
+  display: none;
+}
+
+/* ==============================
+   RESPONSIVIDADE
+============================== */
+
+@media (max-width: 720px) {
+  .hgrid,
+  .pg {
+    grid-template-columns: 1fr;
+  }
+
+  .ben {
+    grid-template-columns: 1fr;
+  }
+
+  .hgrid {
+    padding-bottom: 40px;
+  }
+
+  .hero .bottle {
+    order: -1;
+    max-width: 220px;
+  }
+
+  section {
+    padding: 54px 0;
+  }
+}
+/* Botão fixo no celular */
+
+.sticky {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+
+  background: #ffffffee;
+  border-top: 1px solid var(--ln);
+  z-index: 5;
+}
+
+.sticky .btn {
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+}
+
+footer {
+  padding-bottom: 90px;
+}
