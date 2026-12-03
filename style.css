@@ -116,6 +116,7 @@ a {
 }
 
 #complar {
+  display: block;
   font-size: 1rem;
   font-family: var(--font);
   font-weight: bolder;
@@ -490,23 +491,27 @@ footer img {
   section {
     padding: 54px 0;
   }
+
+  #complar {
+    display: none;
+  }
+
+  /* Botão fixo no celular */
+
+  .sticky {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+
+    background: #ffffffee;
+    border-top: 1px solid var(--ln);
+    z-index: 5;
+  }
 }
-/* Botão fixo no celular */
-
-.sticky {
-  display: block;
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
-
-  background: #ffffffee;
-  border-top: 1px solid var(--ln);
-  z-index: 5;
-}
-
 .sticky .btn {
   width: 100%;
   text-align: center;
