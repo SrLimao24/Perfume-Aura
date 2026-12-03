@@ -141,7 +141,7 @@ a {
 }
 
 .hero {
-  background: #bfe7e3 url(img/fundo-turquesa.jpeg) center/cover;
+  background: radial-gradient(circle at top center, #fafaf8, #8bd3cf);
   position: relative;
   overflow: visible;
 }
@@ -196,7 +196,7 @@ a {
 
 .btn {
   display: inline-block;
-  background: var(--ac2);
+  background: radial-gradient(circle at top center, var(--ac), var(--ac2));
   color: #fff;
   text-decoration: none;
   font-weight: 500;
@@ -205,8 +205,8 @@ a {
   font-size: 17px;
   box-shadow: 0 10px 24px -10px #0d7f7d;
   transition:
-    transform 0.15s,
-    background 0.15s;
+    transform 0.15s ease,
+    background 0.15s ease;
 }
 
 .btn:hover {
@@ -276,7 +276,7 @@ a:focus-visible {
 
 section {
   padding: 76px 0;
-  background: var(--ln);
+  background: radial-gradient(circle at bottom center, #f7f9f7, #95d7d3);
 }
 
 h2 {
@@ -320,7 +320,7 @@ h2 {
 ============================== */
 
 .pyr {
-  background: var(--sf);
+  background: linear-gradient(to bottom, #f7f9f7, #95d7d3);
   border-block: 1px solid var(--ln);
 }
 
